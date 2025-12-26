@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRAVAAH — Admin Dashboard</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav>
+  <a href="https://www.iitbbs.ac.in/" target="_blank" class="iitbbs-logo">
+    <img src="iitbbs-logo.png" alt="IIT Bhubaneswar Logo" />
+  </a>
+
+  <div class="logo">PRAVAAH</div>
+  <div class="menu-toggle" id="menuToggle">&#9776;</div>
+
+  <ul id="menu">
+    <li><a href="home.html">Home</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="registrationPravaah.html">Register</a></li>
+    <li><a href="accommodation.html">Accommodation</a></li>
+    <li><a href="photogallery.html">Gallery</a></li>
+    <li><a href="sponsors.html">Sponsors</a></li>
+    <li><a href="contact_us.html">Contact Us</a></li>
+    <li><a href="profile.html">Profile</a></li>
+    <li ><a href="dashboard.html" class="active">Dashboard</a></li>
+    <li class="mobile-only"><a id="logoutMobile">Logout</a></li>
+  </ul>
+
+  <button id="logoutDesktop" class="logout-btn">Logout</button>
+</nav>
+
+<!-- ================= DASHBOARD ================= -->
+<main class="dashboard-wrapper">
+
+<!-- ================= HEADER ================= -->
+<section class="dashboard-header">
+  <h1>Admin Dashboard</h1>
+  <p>
+    Logged in as <span id="adminEmail"></span> |
+    Role: <b id="adminRole"></b>
+  </p>
+</section>
+
+<!-- ================= OVERALL STATS ================= -->
+<section class="dashboard-section hidden" id="overallStatsSection">
+  <h2>Overall Statistics</h2>
+
+  <div class="dashboard-cards">
+    <div class="dash-card hidden" id="cardTotalReg">
+      <h3>Total Registrations</h3>
+      <p id="statTotalReg">—</p>
+      <button class="action-btn" id="openPassesSheet">
+        <i class="fa-solid fa-file-lines"></i> Passes Sheet
+      </button>
+    </div>
+
+    <div class="dash-card hidden" id="cardMoney">
+      <h3>Total Amount</h3>
+      <p id="statMoney">—</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DAY FILTER ================= -->
+<section class="dashboard-section">
+  <h2>Live Status(Filter by Day)</h2>
+
+  <div class="dashboard-filter">
+    <select id="dayDropdown">
+      <option value="">All Days</option>
+      <option value="day0">Day 0</option>
+      <option value="day1">Day 1</option>
+      <option value="day2">Day 2</option>
+      <option value="day3">Day 3</option>
+    </select>
+  </div>
+
+  <div class="dashboard-cards">
+    <div class="dash-card">
+      <h3>Inside Campus</h3>
+      <p id="statInCampus">Live: —<br>Max: —</p>
+    </div>
+
+    <div class="dash-card">
+      <h3>Accommodation</h3>
+      <p id="statAccommodation">Live: —<br>Max: —</p>
+    </div>
+
+    <div class="dash-card">
+  <h3>Scans Today</h3>
+  <p id="statScan">—</p>
+
+  <button class="action-btn" id="openGateLogsSheet">
+    <i class="fa-solid fa-door-open"></i> Gate Logs Sheet
+  </button>
+</div>
+
+  </div>
+</section>
+
+<!-- ================= PASS STATS (ROLE CONTROLLED) ================= -->
+<section class="dashboard-section hidden" id="passStatsSection">
+  <h2>Pass Statistics</h2>
+
+  <div class="dashboard-cards">
+    <div class="dash-card">
+      <h3>Day Pass</h3>
+      <p id="passDay">—</p>
+    </div>
+
+    <div class="dash-card">
+      <h3>Fest Pass</h3>
+      <p id="passFest">—</p>
+    </div>
+
+    <div class="dash-card">
+      <h3>StarNite Pass</h3>
+      <p id="passStar">—</p>
+    </div>
+
+    <div class="dash-card">
+      <h3>Visitor Pass</h3>
+      <p id="passVisitor">—</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EVENT REGISTRATIONS ================= -->
+<section class="dashboard-section">
+  <h2>Event Registrations</h2>
+
+  <div class="dashboard-filter">
+    <select id="eventDropdown">
+      <option value="">Select Event</option>
+    </select>
+  </div>
+
+  <div class="dashboard-cards">
+    <div class="dash-card event-card">
+      <h3>Registrations</h3>
+      <p id="eventCount">—</p>
+
+      <div class="event-actions">
+        <button id="openEventRegSheet" class="action-btn hidden">
+          <i class="fa-solid fa-file-lines"></i> Registration Sheet
+        </button>
+        <button id="openEventEntrySheet" class="action-btn hidden">
+          <i class="fa-solid fa-door-open"></i> Entry Sheet
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SEARCH ================= -->
+<section class="dashboard-section role-section">
+  <h2><i class="fa-solid fa-magnifying-glass"></i> Search Participant</h2>
+
+  <div class="role-form">
+    <input id="searchInput" placeholder="Name / Email / Phone / Payment ID" />
+    <button id="searchBtn" class="action-btn">Search</button>
+  </div>
+
+  <div id="searchResults"></div>
+</section>
+
+<!-- ================= SCANNER ================= -->
+<section class="dashboard-section">
+  <h2>Scanner</h2>
+
+  <div class="dashboard-actions">
+    <button class="action-btn" id="openScannerBtn">
+  <i class="fa-solid fa-qrcode"></i> Open Scanner
+</button>
+
+  </div>
+</section>
+
+
+<!-- ================= ROLE MANAGEMENT ================= -->
+<section id="roleSection" class="dashboard-section role-section hidden">
+  <h2>Role Management</h2>
+
+  <div class="role-form">
+    <input type="email" id="roleEmail" placeholder="User Email" />
+    <select id="roleSelect"></select>
+    <button id="saveRoleBtn" class="action-btn">Assign / Update</button>
+  </div>
+
+  <p id="primaryWarning" class="hidden">
+    ⚠️ Only one Primary SuperAccount exists.
+  </p>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-container">
+
+    <div class="footer-left">
+      <img src="pravah-logo.png" class="footer-logo">
+      <a href="registrationPravaah.html" class="register-btn">Register Now</a>
+    </div>
+
+    <div class="footer-column">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#">Events Portal</a></li>
+        <li><a href="#">CA Portal</a></li>
+        <li><a href="#">Join the Community</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h3>Explore More</h3>
+      <ul>
+        <li><a href="#">Star Attractions</a></li>
+        <li><a href="#">Hall of Fame</a></li>
+        <li><a href="#">Brochure</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h3>Reach Out to Us</h3>
+      <ul>
+        <li><a href="contact_us.html">Contact Us</a></li>
+      </ul>
+
+      <div class="footer-social-icons">
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-line"></div>
+
+  <div class="footer-bottom">
+    <p><span>@PRAVAAH'26 IIT BHUBANESWAR</span> | MADE WITH 💜 BY WEB TEAM</p>
+  </div>
+</footer>
+
+<script type="module" src="dashboard.js"></script>
+</body>
+</html>

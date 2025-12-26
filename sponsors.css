@@ -1,0 +1,305 @@
+/* =========================================================
+   FONTS
+========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700&display=swap');
+
+/* =========================================================
+   BASE
+========================================================= */
+body {
+  font-family: 'Oranienbaum', sans-serif;
+  padding-top: 100px;
+  color: #fff;
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+.sponsors-hero {
+  text-align: center;
+  margin-bottom: 32px; /* ⬇️ reduced */
+}
+
+.page-title {
+  font-size: 2.6rem;
+  color: #ffd700;
+  text-shadow: 0 0 10px rgba(36,224,236,0.45);
+}
+
+.page-subtitle {
+  color: #cfd9e0;
+  margin-top: 8px;
+  font-size: 1.05rem;
+}
+
+/* =========================================================
+   SECTIONS — MAIN SPACING CONTROL
+========================================================= */
+.sponsor-section {
+  margin: 32px auto; /* ⬇️ tighter overall */
+  max-width: 1200px;
+}
+
+/* =========================================================
+   TITLES
+========================================================= */
+.section-title {
+  text-align: center;
+  font-size: 2rem;
+  color: #ffd700;
+  margin-bottom: 22px; /* ⬇️ reduced */
+  text-shadow: 0 0 8px rgba(36,224,236,0.45);
+}
+
+/* =========================================================
+   GRID (3 DESKTOP, 1 MOBILE)
+========================================================= */
+.sponsor-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px;
+  padding: 0 20px;
+  justify-items: center;
+  margin: 0 auto;
+}
+
+/* =========================================================
+   SPONSOR CARD
+========================================================= */
+.sponsor-card {
+  position: relative;
+  width: 320px;
+  aspect-ratio: 16 / 11;
+   height: auto;
+  border-radius: 20px;
+  overflow: hidden;
+
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid #ffd700;
+  box-shadow: 0 0 18px #ffd700;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.sponsor-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 0 26px #ffd700;
+}
+
+/* =========================================================
+   LOGO (CLEAR)
+========================================================= */
+.sponsor-card img {
+  max-width: 92%;
+  max-height: 92%;
+  object-fit: contain;
+  filter: brightness(1.1) contrast(1.15);
+  transition: filter 0.35s ease, transform 0.35s ease;
+}
+
+.sponsor-card:hover img {
+  filter: blur(2px) brightness(0.85);
+  transform: scale(1.05);
+}
+
+/* =========================================================
+   OVERLAY
+========================================================= */
+.sponsor-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(6px);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  opacity: 0;
+  transform: translateY(12px) scale(0.96);
+  transition: all 0.35s ease;
+}
+
+.sponsor-card:hover .sponsor-overlay {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.sponsor-overlay h3 {
+  margin: 8px 0;
+  font-size: 1.2rem;
+  color: #ffd700;
+}
+
+/* =========================================================
+   TIER (NEUTRAL)
+========================================================= */
+.sponsor-tier {
+  font-size: 0.75rem;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 6px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.35);
+}
+
+/* =========================================================
+   VISIT BUTTON
+========================================================= */
+.visit-btn {
+  margin-top: 10px;
+  padding: 7px 18px;
+  font-size: 0.8rem;
+  border-radius: 24px;
+  border: 1.5px solid #ffd700;
+  color:#ffd700;
+  text-decoration: none;
+  transition: 0.25s ease;
+}
+
+.visit-btn:hover {
+  background: #ffd700;
+  color: #001c20;
+}
+
+/* =========================================================
+   PDF BOX — KEEP SIZE, REDUCE GAP
+========================================================= */
+.pdf-box {
+  margin: 45px auto;
+  padding: 16px 22px;
+  width: fit-content;
+  max-width: 90%;
+
+  border: 1.5px dashed rgba(36,224,236,0.6);
+  border-radius: 14px;
+  color: #ffd700;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.pdf-box i {
+  font-size: 1.4rem;
+}
+
+/* =========================================================
+   BECOME SPONSOR — NO EXTRA GAP
+========================================================= */
+.become-sponsor {
+  margin: 20px 0 60px; /* ⬇️ tight above, space before footer */
+  text-align: center;
+}
+
+.become-sponsor-btn {
+  background: linear-gradient(90deg, #24E0EC, #00ffff);
+  color: #001c20;
+  padding: 12px 32px;
+  border-radius: 16px;
+  font-size: 1rem;
+  font-weight: 700;
+  border: none;
+}
+
+/* =========================================================
+   GAP ABOVE FOOTER (CONTROLLED)
+========================================================= */
+footer {
+  margin-top: 60px; /* ✅ clean intentional gap */
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+@media (max-width: 900px) {
+  body {
+    padding-top: 80px;
+  }
+
+  .sponsor-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sponsor-card {
+    width: 90%;
+    max-width: 380px;
+    height: 260px;
+  }
+}
+/* =========================================================
+   PDF BOX — SUBTLE HOVER
+========================================================= */
+.pdf-box {
+  margin: 45px auto;
+  padding: 16px 22px;
+  width: fit-content;
+  max-width: 90%;
+
+  border: 1.5px dashed #ffd700;
+  border-radius: 14px;
+  color: #ffd700;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+
+  transition: 
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.pdf-box i {
+  font-size: 1.4rem;
+}
+
+/* ✨ Hover effect */
+.pdf-box:hover {
+  background: rgba(36,224,236,0.08);
+  transform: translateY(-2px);
+  box-shadow: 0 0 14px rgba(36,224,236,0.35);
+}
+/* =========================================================
+   BECOME SPONSOR BUTTON — HOVER ADDED
+========================================================= */
+.become-sponsor-btn {
+  background: linear-gradient(90deg, #ffd700);
+  color: #001c20;
+  padding: 12px 32px;
+  border-radius: 16px;
+  font-size: 1rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
+}
+
+/* ✨ Hover */
+.become-sponsor-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 0 18px rgba(224,236,0.55);
+  filter: brightness(1.05);
+}
+
+/* ✨ Click feedback */
+.become-sponsor-btn:active {
+  transform: scale(0.98);
+}
+
+
+
+

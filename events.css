@@ -1,0 +1,295 @@
+/* ============================================================
+   PRAVAAH EVENTS PAGE — THEME MATCHED TO HOME PAGE
+   Fonts: Exo 2
+   Colors: Soft Neo Cyan (#24E0EC)
+   Effects: Blur, Smooth Glow, Sci-Fi UI
+============================================================ */
+
+/* ---------- ROOT COLORS (SAME AS HOME) ---------- */
+:root {
+  --primary: #ffd700;
+  --primary-soft: rgba(224,236,0.22);
+  --primary-glow: rgba(224,236,0.55);
+  --text: #F4F9FC;
+}
+
+/* ---------- PAGE HEADING ---------- */
+.pg-heading {
+  text-align: center;
+  font-size: 3rem;
+  color: var(--primary);
+  margin: 3rem 0 2rem;
+  font-family: 'Oranienbaum';
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px var(--primary-soft);
+}
+
+/* ---------- CATEGORY SWITCH ---------- */
+.category-switch {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  margin: 40px 0;
+  flex-wrap: wrap;
+}
+
+.category-switch button {
+  background: rgba(0, 0, 0, 0.35);
+  border: 2px solid var(--primary);
+  color: var(--primary);
+  padding: 14px 60px;
+  border-radius: 50px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  transition: 0.35s ease;
+  box-shadow: 0 0 12px var(--primary-soft);
+}
+
+.category-switch button.active {
+  background: rgba(36,224,236,0.18);
+  box-shadow: 0 0 20px var(--primary-glow);
+  transform: scale(1.06);
+}
+
+.category-switch button:hover {
+  background: rgba(36,224,236,0.22);
+  box-shadow: 0 0 25px var(--primary-glow);
+  transform: scale(1.07);
+}
+
+/* ---------- CATEGORY MOBILE ---------- */
+@media (max-width: 900px) {
+  .category-switch {
+    flex-direction: column;
+    gap: 22px;
+    width: 100%;
+  }
+
+  .category-switch button {
+    width: 90%;
+    max-width: 360px;
+    min-height: 55px;
+    padding: 12px 18px;
+    font-size: 1rem;
+  }
+
+  .pg-heading {
+    font-size: 2.2rem;
+  }
+}
+
+/* ---------- EVENT SECTIONS ---------- */
+.event-section {
+  position: relative;
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  display: none;
+  transition: 0.6s ease;
+}
+
+.event-section.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* ---------- EVENT GRID ---------- */
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 50px;
+  padding: 50px 80px;
+  justify-items: center;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: 0.6s ease;
+}
+
+.event-section.active .event-grid {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- EVENT CARD ---------- */
+.event-card {
+  position: relative;
+  width: 100%;
+  max-width: 330px;
+  height: 220px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--primary);
+  background: rgba(0,0,0,0.55);
+  box-shadow: 0 0 16px var(--primary-soft);
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0.96);
+  transition: 0.35s ease;
+}
+
+/* Fade-in sequence */
+.event-section.active .event-card {
+  animation: cardFadeIn 0.55s ease forwards;
+}
+
+.event-section.active .event-card:nth-child(1) { animation-delay: 0.1s; }
+.event-section.active .event-card:nth-child(2) { animation-delay: 0.22s; }
+.event-section.active .event-card:nth-child(3) { animation-delay: 0.34s; }
+
+@keyframes cardFadeIn {
+  from { opacity: 0; transform: translateY(30px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.event-card:hover {
+  transform: translateY(-8px) scale(1.04);
+  box-shadow: 0 0 28px var(--primary-glow);
+  border-color: var(--primary);
+}
+
+/* ---------- IMAGE ---------- */
+.event-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.35s ease;
+}
+
+.event-card:hover .event-img {
+  filter: blur(3px) brightness(0.75);
+  transform: scale(1.08);
+}
+
+/* ---------- OVERLAY ---------- */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px;
+  text-align: center;
+  opacity: 0;
+  backdrop-filter: blur(6px);
+  background: rgba(0,0,0,0.55);
+  transition: 0.35s ease;
+  transform: translateY(15px) scale(0.97);
+}
+
+.event-card:hover .overlay {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.overlay h3 {
+  color: var(--primary);
+  font-size: 1.25rem;
+  margin-bottom: 6px;
+}
+
+.overlay p {
+  color: var(--text);
+  font-size: 0.9rem;
+  line-height: 1.35;
+  margin-bottom: 20px;
+}
+
+/* ---------- BUTTON GROUP ---------- */
+.btn-group {
+  margin-top: auto;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* ---------- BUTTONS ---------- */
+.register-btn {
+  padding: 7px 20px;
+  border: 2px solid var(--primary);
+  border-radius: 26px;
+  background: transparent;
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: 0.25s ease;
+  text-decoration: none;
+}
+
+.register-btn:hover {
+  background: var(--primary);
+  color: #001c20;
+  transform: scale(1.05);
+}
+
+.btn.know-more {
+  padding: 7px 16px;
+  border-radius: 22px;
+  border: 1.8px solid var(--primary);
+  background: rgba(36,224,236,0.12);
+  color: var(--primary);
+  transition: 0.25s ease;
+}
+
+.btn.know-more:hover {
+  background: rgba(36,224,236,0.22);
+  transform: scale(1.05);
+  box-shadow: 0 0 14px var(--primary-soft);
+}
+
+/* ---------- EVENT TITLE ---------- */
+.event-title {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  text-align: center;
+  background: rgba(0,0,0,0.85);
+  padding: 10px 0;
+  color: var(--primary);
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+  transition: 0.3s ease;
+}
+
+.event-card:hover .event-title {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* ---------- RESPONSIVE GRID ---------- */
+@media (max-width: 1100px) {
+  .event-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 800px) {
+  .event-grid {
+    grid-template-columns: 1fr;
+    padding: 30px 20px;
+  }
+
+  .event-card {
+    height: 240px;
+  }
+}
+
+/* ---------- FOOTER REGISTER BUTTON MATCHED ---------- */
+footer .register-btn {
+  background: linear-gradient(90deg, var(--primary), #7A00FF) !important;
+  border: none !important;
+  padding: 12px 30px !important;
+  border-radius: 30px !important;
+  color: #fff !important;
+  font-size: 1.1rem !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+}
+
+footer .register-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 20px var(--primary-glow);
+}

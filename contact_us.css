@@ -1,0 +1,214 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap');
+
+/* ===============================
+   BASE
+=============================== */
+body {
+  font-family: 'Orbitron', sans-serif;
+  background: linear-gradient(120deg, #2c1a55, #3e5d75, #022c43, #5b2a86);
+  background-size: 400% 400%;
+  animation: gradientMove 15s ease infinite;
+  color: white;
+  margin: 0;
+  padding-top: 80px;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ===============================
+   PAGE TITLE
+=============================== */
+.pg-heading {
+  text-align: center;
+  margin-top: 110px;
+  font-size: 2.8rem;
+  color: #ffd700;
+  text-shadow: 0 0 12px rgba(255,255,0.6);
+}
+
+.pg-subtext {
+  text-align: center;
+  color: #bbb;
+  margin-top: 10px;
+  margin-bottom: 40px;
+  font-size: 1rem;
+}
+
+/* ===============================
+   TEAM GRID (WIDER LAYOUT)
+=============================== */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 55px 70px;               /* 🔥 wider horizontal spacing */
+  padding: 0 8% 100px;
+  justify-items: center;
+}
+
+/* ===============================
+   TEAM CARD (WIDER + SHORTER)
+=============================== */
+.team-card {
+  background: rgba(0, 0, 0, 0.65);
+  border: 1.5px solid #ffd700;
+  border-radius: 20px;
+
+  width: 100%;
+  max-width: 560px;             /* 🔥 wider card */
+
+  text-align: center;
+  padding: 30px 40px;           /* 🔽 reduced height */
+
+  transition: all 0.35s ease;
+}
+
+.team-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 40px #ffd700;
+}
+
+/* ===============================
+   IMAGE
+=============================== */
+.team-card img {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #ffd700;
+  margin-bottom: 12px;          /* 🔽 tighter spacing */
+  transition: all 0.3s ease;
+}
+
+.team-card:hover img {
+  box-shadow: 0 0 16px #ffd700;
+}
+
+/* ===============================
+   TEXT
+=============================== */
+.team-card h3 {
+  color: #ffd700;
+  font-size: 1.45rem;
+  margin-bottom: 6px;
+}
+
+.team-card p {
+  color: #ccc;
+  font-size: 0.95rem;
+  margin: 3px 0;                /* 🔽 reduced vertical height */
+  text-align: center;
+}
+
+/* ===============================
+   ACTION BUTTON (EMAIL ONLY)
+=============================== */
+.card-actions {
+  margin-top: 16px;             /* 🔽 shorter bottom */
+  display: flex;
+  justify-content: center;
+}
+
+.card-actions a {
+  display: inline-block;
+  min-width: 140px;
+  text-align: center;
+  padding: 10px 24px;
+
+  border: 1.5px solid #ffd700;
+  border-radius: 28px;
+  color: #ffd700;
+  text-decoration: none;
+
+  font-size: 1rem;
+  font-weight: 500;
+
+  transition: all 0.3s ease;
+}
+
+.card-actions a:hover {
+  background: #ffd700;
+  color: black;
+  transform: scale(1.08);
+}
+
+/* ===============================
+   TABLET VIEW
+=============================== */
+@media (max-width: 1200px) {
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 50px 60px;
+    padding: 0 8% 80px;
+  }
+
+  .team-card {
+    max-width: 520px;           /* 🔥 stays wide on tablet */
+  }
+}
+
+/* ===============================
+   MOBILE VIEW
+=============================== */
+/* ===============================
+   📱 MOBILE VIEW (WIDER CARDS)
+=============================== */
+@media (max-width: 650px) {
+
+  .pg-heading {
+    font-size: 2.3rem;
+    margin-top: 95px;
+  }
+
+  .pg-subtext {
+    font-size: 1rem;
+    margin-bottom: 28px;
+  }
+
+  /* Stack cards vertically */
+  .team-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 4% 60px;   /* 🔥 less side padding */
+    gap: 32px;
+  }
+
+  /* 🔥 MAKE CARD WIDER */
+  .team-card {
+    width: 100%;         /* full available width */
+    max-width: 100%;     /* no restriction */
+    padding: 30px 22px;  /* balanced height */
+    border-radius: 22px;
+  }
+
+  .team-card img {
+    width: 135px;
+    height: 135px;
+  }
+
+  .team-card h3 {
+    font-size: 1.35rem;
+  }
+
+  .team-card p {
+    font-size: 0.95rem;
+    text-align: center;
+  }
+
+  .card-actions {
+    margin-top: 18px;
+  }
+
+  .card-actions a {
+    width: 70%;          /* 🔥 button looks strong */
+    padding: 10px 0;
+    font-size: 0.95rem;
+  }
+}
+
+

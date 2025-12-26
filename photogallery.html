@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRAVAAH — Gallery</title>
+
+  <!-- Fonts + Icons -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Global + Gallery Styles -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="gallery.css" />
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+ <nav>
+    <a href="https://www.iitbbs.ac.in/" class="iitbbs-logo" target="_blank">
+      <img src="iitbbs-logo.png">
+    </a>
+
+    <div class="logo" style="font-family:'Goldman'; color:#00F6FF;">PRAVAAH</div>
+
+    <div class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></div>
+
+    <ul id="menu" style="font-family:'Rajdhani';">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="events.html" >Events</a></li>
+      <li><a href="registrationPravaah.html">Register</a></li>
+      <li><a href="accommodation.html">Accommodation</a></li>
+      <li><a href="photogallery.html" class="active">Gallery</a></li>
+      <li><a href="sponsors.html">Sponsors</a></li>
+      <li><a href="contact_us.html">Contact Us</a></li>
+      <li><a href="profile.html">Profile</a></li>
+      <li id="dashboardNav" class="hidden">
+  <a href="dashboard.html">Dashboard</a>
+</li>
+
+      <li class="mobile-only"><a id="logoutMobile">Logout</a></li>
+    </ul>
+
+    <button class="logout-btn" id="logoutDesktop">Logout</button>
+  </nav>
+
+<!-- ================= HEADER ================= -->
+<section class="gallery-header">
+  <h1>Gallery</h1>
+  <p>Capturing the best of PRAVAAH — energy, color, and creativity.</p>
+</section>
+
+<!-- ================= GRID ================= -->
+<section class="gallery-container">
+  <div class="gallery-grid">
+
+    <div class="gallery-item" data-title="Opening Ceremony">
+      <img src="DSC09133.JPG">
+      <div class="zoom-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+    </div>
+
+    <div class="gallery-item" data-title="Cultural Night">
+      <img src="DSC09133.JPG">
+      <div class="zoom-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+    </div>
+
+    <div class="gallery-item" data-title="Tech Expo">
+      <img src="DSC09133.JPG">
+      <div class="zoom-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= LIGHTBOX ================= -->
+<div id="lightbox" class="lightbox hidden">
+  <div class="lightbox-top">
+    <span class="close-lightbox"><i class="fa-solid fa-xmark"></i></span>
+    <a id="downloadIcon" class="download-icon" download>
+      <i class="fa-solid fa-download"></i>
+    </a>
+  </div>
+
+  <div class="lb-arrow left"><i class="fa-solid fa-chevron-left"></i></div>
+  <img id="lightboxImg">
+  <div class="lb-arrow right"><i class="fa-solid fa-chevron-right"></i></div>
+
+  <div class="lightbox-info">
+    <h3 id="lightboxTitle"></h3>
+    <p id="lightboxDesc">Experience the Chronicles of Time — PRAVAAH 2K25.</p>
+  </div>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+    <div class="footer-container">
+
+      <div class="footer-left">
+        <img src="pravah-logo.png" class="footer-logo">
+        <a href="registrationPravaah.html" class="register-btn">Register Now</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#">Events Portal</a></li>
+          <li><a href="#">CA Portal</a></li>
+          <li><a href="#">Join the Community</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Explore More</h3>
+        <ul>
+          <li><a href="#">Star Attractions</a></li>
+          <li><a href="#">Hall of Fame</a></li>
+          <li><a href="#">Brochure</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Reach Out to Us</h3>
+        <ul>
+          <li><a href="contact_us.html">Contact Us</a></li>
+        </ul>
+
+        <div class="footer-social-icons">
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-line"></div>
+
+    <div class="footer-bottom">
+      <p><span>@PRAVAAH'26 IIT BHUBANESWAR</span> | MADE WITH 💜 BY WEB TEAM | All Rights Reserved</p>
+    </div>
+  </footer>
+
+<!-- 🔐 AUTH + LOGOUT + MENU -->
+<script type="module">
+  import { auth, initAuth } from "./auth.js";
+  import { signOut } from
+    "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+
+  /* 🔐 AUTH */
+  initAuth({
+    requireAuth: true,
+    redirectTo: "index.html",
+    showDashboard: true
+  });
+
+  /* 🚪 LOGOUT */
+  const logout = async () => {
+    await signOut(auth);
+    window.location.href = "index.html";
+  };
+
+  document.getElementById("logoutDesktop")?.addEventListener("click", logout);
+  document.getElementById("logoutMobile")?.addEventListener("click", logout);
+
+  /* 📱 NAVBAR TOGGLE (FINAL & SAFE) */
+  const menuToggle = document.getElementById("menuToggle");
+  const menu = document.getElementById("menu");
+
+  if (menuToggle && menu) {
+    menuToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      menu.classList.toggle("open");
+    });
+
+    // Close when clicking outside
+    document.addEventListener("click", (e) => {
+      if (!menu.contains(e.target) && !menuToggle.contains(e.target)) {
+        menu.classList.remove("open");
+      }
+    });
+
+    // Close when clicking a menu link
+    menu.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        menu.classList.remove("open");
+      });
+    });
+  }
+</script>
+
+
+<!-- ✅ GALLERY ONLY -->
+<script src="gallery.js"></script>
+
+</body>
+</html>
+
+
+
+
+

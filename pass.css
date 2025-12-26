@@ -1,0 +1,524 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap');
+
+/* -------- GLOBAL -------- */
+body {
+  font-family: 'Orbitron', sans-serif;
+  background: linear-gradient(120deg, #2c1a55, #3e5d75, #022c43, #5b2a86);
+  background-size: 400% 400%;
+  animation: gradientMove 15s ease infinite;
+  margin: 0;
+  color: white;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding-top: 6rem;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* -------- PASSES SECTION -------- */
+.passes-section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1rem 5rem;
+  text-align: center;
+}
+
+.passes-box {
+  background: rgba(0, 0, 0, 0.72);
+  border: 1.5px solid rgba(0, 255, 255, 0.35);
+  border-radius: 20px;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.15);
+  padding: 40px;
+  width: 90%;
+  max-width: 1100px;
+}
+
+.passes-box h1 {
+  color: cyan;
+  text-shadow: 0 0 5px rgba(0,255,255,0.4);
+  font-size: 2.3rem;
+}
+
+/* -------- PASS CARDS -------- */
+.passes-grid {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.pass-card {
+  background: rgba(0,0,0,0.5);
+  border: 1px solid rgba(0,255,255,0.35);
+  border-radius: 15px;
+  padding: 25px 20px;
+  width: 300px;
+  cursor: pointer;
+  transition: .25s;
+  position: relative;
+  box-shadow: 0 0 6px rgba(0,255,255,0.15);
+}
+
+.pass-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 12px rgba(0,255,255,0.25);
+}
+
+.pass-card.selected {
+  border: 2px solid cyan;
+  box-shadow: 0 0 12px rgba(0,255,255,0.6);
+  transform: scale(1.03);
+}
+
+.select-indicator {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  font-size: 1.4rem;
+  color: cyan;
+  opacity: 0;
+  transition: .25s;
+}
+
+.pass-card.selected .select-indicator {
+  opacity: 1;
+}
+
+/* -------- SELECTION AREA -------- */
+#selectionArea {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(0,255,255,0.28);
+  border-radius: 12px;
+  padding: 30px;
+  margin-top: 30px;
+  width: 100%;
+  max-width: 900px;
+  box-shadow: 0 0 8px rgba(0,255,255,0.15);
+}
+
+.hidden { display: none; }
+
+#selectedPass {
+  color: cyan;
+  font-size: 1.7rem;
+  text-shadow: 0 0 7px rgba(0,255,255,0.5);
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+/* -------- DAY & VISITOR BUTTONS -------- */
+.day-selector-row,
+.visitor-days-col {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.day-card,
+.visitor-day-card {
+  background: rgba(0,0,0,0.45);
+  border: 1px solid rgba(0,255,255,0.35);
+  padding: 12px 20px;
+  border-radius: 12px;
+  color: cyan;
+  cursor: pointer;
+  transition: .25s;
+  font-size: 1rem;
+  box-shadow: 0 0 8px rgba(0,255,255,0.15);
+}
+
+.day-card:hover,
+.visitor-day-card:hover {
+  box-shadow: 0 0 10px rgba(0,255,255,0.35);
+  transform: translateY(-2px);
+}
+
+.day-card.active,
+.visitor-day-card.active {
+  background: rgba(0,255,255,0.12);
+  border: 2px solid cyan;
+  box-shadow: 0 0 12px rgba(0,255,255,0.45);
+  transform: scale(1.04);
+}
+
+/* ===========================================================
+   EVENT CHECKBOXES (MATCHES STAR NITE TOGGLE EXACTLY)
+=========================================================== */
+.event-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.event-left input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  accent-color: cyan;
+  transform: scale(1.15);
+  transition: 0.25s ease;
+}
+
+.event-left input[type="checkbox"]:hover {
+  filter: drop-shadow(0 0 6px cyan);
+}
+
+.event-label {
+  font-size: 1.1rem;
+  color: cyan;
+  text-shadow: 0 0 6px rgba(0,255,255,0.4);
+  cursor: pointer;
+}
+
+/* -------- EVENT ROW -------- */
+.event-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0,0,0,0.32);
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(0,255,255,0.32);
+  margin: 10px 0;
+  width: 100%;
+  transition: .25s;
+  box-shadow: 0 0 8px rgba(0,255,255,0.12);
+}
+
+.event-row:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 12px rgba(0,255,255,0.25);
+}
+
+/* -------- PDF ICON -------- */
+.pdf-icon {
+  color: cyan;
+  font-size: 1.2rem;
+  transition: .25s;
+}
+
+.pdf-icon:hover {
+  color: white;
+  text-shadow: 0 0 8px cyan;
+}
+
+/* ===========================================================
+   UNIFIED STAR NITE TOGGLE (ALL PASSES USE SAME STYLE)
+=========================================================== */
+
+.starnite-toggle-row label:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 16px rgba(0,255,255,0.45);
+}
+
+/* -------- PARTICIPANT FORM -------- */
+.participant-card {
+  background: rgba(0,0,0,0.30);
+  border: 1px solid rgba(0,255,255,0.35);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 12px auto;
+  width: 90%;
+  max-width: 480px;
+  box-shadow: 0 0 8px rgba(0,255,255,0.15);
+  text-align: center;
+}
+
+.participant-card input {
+  width: 90%;
+  padding: 12px;
+  margin: 6px 0;
+  background: rgba(255,255,255,0.07);
+  border: none;
+  border-radius: 8px;
+  color: white;
+  text-align: center;
+  font-size: 1rem;
+}
+
+.participant-card input:focus {
+  outline: none;
+  box-shadow: 0 0 10px cyan;
+}
+
+/* -------- COUNTER -------- */
+.custom-number-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1.3px solid rgba(0,255,255,0.35);
+  border-radius: 12px;
+  box-shadow: 0 0 8px rgba(0,255,255,0.12);
+  padding: 8px 12px;
+  margin-bottom: 15px;
+}
+
+.custom-number-box input {
+  width: 60px;
+  height: 35px;
+  text-align: center;
+  border: none;
+  outline: none;
+  color: cyan;
+  font-size: 1rem;
+  background: transparent;
+  font-weight: 600;
+}
+
+.num-btn {
+  background: cyan;
+  border: none;
+  color: black;
+  font-size: 1.2rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.num-btn:hover {
+  transform: scale(1.05);
+  background: #00ffff;
+}
+
+/* -------- TOTAL + PAYMENT -------- */
+.total-section {
+  margin-top: 1.5rem;
+  color: cyan;
+  text-shadow: 0 0 6px rgba(0,255,255,0.4);
+  font-size: 1.35rem;
+  text-align: center;
+}
+
+.main-btn {
+  background: cyan;
+  border: none;
+  padding: 12px 30px;
+  color: black;
+  font-weight: 700;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: .25s;
+  margin-top: 10px;
+  box-shadow: 0 0 8px rgba(0,255,255,0.25);
+}
+
+.main-btn:hover {
+  transform: scale(1.06);
+  background: #00ffff;
+}
+
+/* -------- RESPONSIVE -------- */
+@media (max-width: 900px) {
+  .passes-box { padding: 25px; }
+  .pass-card { width: 90%; }
+  .participant-card { width: 95%; }
+  .event-row { padding: 12px; }
+}
+/* UNIFY STARNITE TOGGLE WIDTH EVERYWHERE */
+
+/* REMOVE CYAN GLOW / BACKGROUND WHEN CLICKING CHECKBOX */
+.event-left input[type="checkbox"],
+.starnite-toggle-row input[type="checkbox"] {
+  outline: none !important;
+  box-shadow: none !important;
+  -webkit-focus-ring-color: transparent !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+.event-left input[type="checkbox"]:focus,
+.event-left input[type="checkbox"]:active,
+.starnite-toggle-row input[type="checkbox"]:focus,
+.starnite-toggle-row input[type="checkbox"]:active {
+  outline: none !important;
+  box-shadow: none !important;
+}
+.custom-number-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1.3px solid rgba(0,255,255,0.35);
+  border-radius: 12px;
+  box-shadow: 0 0 8px rgba(0,255,255,0.12);
+  padding: 8px 12px;
+  margin-bottom: 15px;
+  
+  width: max-content;       /* 🔥 prevents stretching */
+  margin-left: auto;        /* centers in parent */
+  margin-right: auto;       /* centers in parent */
+}
+
+/* Increase spacing between Selected Pass → Choose Day */
+.participant-card h4 {
+  margin-top: 20px;      /* Add top space */
+  margin-bottom: 20px;   /* Add bottom space */
+}
+
+.day-selector-row {
+  margin-top: 15px;      /* Extra gap above day buttons */
+  margin-bottom: 25px;   /* Extra gap below */
+}
+
+.passes-grid {
+  margin-top: 35px; /* Increase space between subtitle and pass cards */
+}
+/* =========================================================
+   MOBILE FIX — EVENT & PARTICIPANT LAYOUT
+========================================================= */
+@media (max-width: 600px) {
+
+  /* ---------- PARTICIPANT CARD FIX ---------- */
+  .participant-card {
+    width: 100%;
+    max-width: none;
+    padding: 18px 14px;
+  }
+
+  .participant-card input {
+    width: 100%;
+    font-size: 0.95rem;
+    padding: 12px;
+  }
+
+  /* ---------- COUNTER FIX ---------- */
+  .custom-number-box {
+    width: max-content;
+    margin: 12px auto;
+  }
+
+  /* ---------- DAY BUTTONS ---------- */
+  .day-card,
+  .visitor-day-card {
+    width: 100%;
+    max-width: 280px;
+    text-align: center;
+  }
+
+  /* ---------- PASSES GRID ---------- */
+  .passes-grid {
+    gap: 22px;
+  }
+}
+
+@media (max-width: 600px) {
+
+  .event-row {
+    display: flex;
+    flex-direction: row;          /* keep horizontal */
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    gap: 12px;
+  }
+
+  .event-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .event-label {
+    font-size: 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .pdf-icon {
+    flex-shrink: 0;
+    font-size: 1.15rem;
+  }
+}
+
+/* ===== FIX STAR NITE CENTERING (ALL DEVICES) ===== */
+.starnite-toggle-row {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 18px 0;
+}
+
+.starnite-toggle-row label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 12px 22px;
+  gap: 10px;
+
+  background: rgba(0, 255, 255, 0.10);
+  border: 1.5px solid cyan;
+  border-radius: 14px;
+
+  box-shadow: 0 0 12px rgba(0,255,255,0.35);
+
+  width: fit-content;     /* 🔥 KEY FIX */
+  max-width: 90%;         /* mobile safety */
+  box-sizing: border-box; /* 🔥 PREVENT SHIFT */
+
+  cursor: pointer;
+}
+.starnite-toggle-row input[type="checkbox"] {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  width: auto;
+  height: auto;
+}
+@media (max-width: 600px) {
+
+  .event-row {
+    align-items: flex-start;   /* 🔥 allow height growth */
+  }
+
+  .event-left {
+    align-items: flex-start;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .event-label {
+    font-size: 1rem;
+    white-space: normal;       /* ✅ allow wrap */
+    overflow: visible;         /* ✅ no cut */
+    text-overflow: unset;      /* ✅ remove dots */
+    line-height: 1.3;
+    word-break: break-word;
+  }
+
+  .pdf-icon {
+    flex-shrink: 0;
+    margin-top: 2px;           /* align nicely */
+  }
+}
+
+
+
+
+
+
+
+
+
+
+

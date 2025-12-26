@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PRAVAAH — Passes & Registration</title>
+
+  <!-- FONTS & ICONS -->
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script type="module" src="auth.js"></script>
+
+  <!-- THEME CSS -->
+  <link rel="stylesheet" href="style.css">   <!-- common navbar + footer -->
+  <link rel="stylesheet" href="pass.css">    <!-- page-specific -->
+
+  <!-- RAZORPAY -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+  <!-- FIREBASE AUTH -->
+
+
+  <style>
+    :root { --primary:#FFD700; --muted:#BFC7D5; --text:#F4F9FC; }
+  </style>
+</head>
+
+<body style="font-family:'Oranienbaum', sans-serif;">
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="https://www.iitbbs.ac.in/" class="iitbbs-logo" target="_blank">
+      <img src="iitbbs-logo.png" alt="IITBBS">
+    </a>
+    <div class="logo" style="font-family:'Goldman'; color:var(--primary)">PRAVAAH</div>
+    <div class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></div>
+
+    <ul id="menu" style="font-family:'Rajdhani';">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="registrationPravaah.html" class="active">Register</a></li>
+      <li><a href="accommodation.html">Accommodation</a></li>
+      <li><a href="photogallery.html">Gallery</a></li>
+      <li><a href="sponsors.html">Sponsors</a></li>
+      <li><a href="contact_us.html">Contact Us</a></li>
+      <li><a href="profile.html">Profile</a></li>
+      <li id="dashboardNav" class="hidden">
+  <a href="dashboard.html">Dashboard</a>
+</li>
+
+      
+      <li class="mobile-only"><a id="logoutMobile">Logout</a></li>
+    </ul>
+
+    <button id="logoutDesktop" class="logout-btn">Logout</button>
+  </nav>
+
+  <!-- MAIN -->
+  <main style="padding:4rem 1rem 6rem; display:flex; justify-content:center;">
+    <section class="passes-section" style="width:100%; max-width:1200px;">
+      <div class="passes-box">
+        <h1 style="font-family:'Oranienbaum'; color:var(--primary)">🎟️ PRAVAAH PASSES</h1>
+        <p class="instructions">Select a pass type. Configure days/events and participants. Price updates live.</p>
+
+        <!-- PASS CARDS -->
+        <div class="passes-grid" id="passGrid">
+          <div class="pass-card" data-type="Day Pass">
+            <div class="select-indicator"><i class="fa-solid fa-circle-check"></i></div>
+            <h2>Day Pass</h2>
+            <p class="price">₹300 / 800 / 800 / 800(+starnite)</p>
+            <p class="desc">Choose one day and events. Day 3 can include Starnite.</p>
+          </div>
+
+          <div class="pass-card" data-type="Fest Pass">
+            <div class="select-indicator"><i class="fa-solid fa-circle-check"></i></div>
+            <h2>Fest Pass</h2>
+            <p class="price">₹2000 / ₹2500 (with Starnite)</p>
+            <p class="desc">All 4 days. Price fixed. Select events per day.</p>
+          </div>
+
+          <div class="pass-card" data-type="Visitor Pass">
+            <div class="select-indicator"><i class="fa-solid fa-circle-check"></i></div>
+            <h2>Visitor Pass</h2>
+            <p class="price">Per-day pricing</p>
+            <p class="desc">Choose days to visit. Events display only.</p>
+          </div>
+
+          <div class="pass-card" data-type="Starnite Pass">
+            <div class="select-indicator"><i class="fa-solid fa-circle-check"></i></div>
+            <h2>Starnite Pass</h2>
+            <p class="price">₹1100</p>
+            <p class="desc">Standalone concert-night access.</p>
+          </div>
+        </div>
+
+        <!-- CONFIG AREA -->
+        <div id="selectionArea" class="hidden">
+          <h3 id="selectedPass">Selected: —</h3>
+
+          <!-- CONTROL BOXES (JS will show/hide these as needed) -->
+          <div id="controls" style="display:flex; gap:18px; flex-wrap:wrap; justify-content:center; margin:12px 0;">
+            <!-- Day selector -->
+            <div id="daySelector" style="display:none;">
+              <label>Select Day</label>
+              <select id="daySelect">
+                <option value="">-- Select Day --</option>
+                <option value="day0">Day 0</option>
+                <option value="day1">Day 1</option>
+                <option value="day2">Day 2</option>
+                <option value="day3">Day 3</option>
+              </select>
+              <div style="font-size:.9rem;color:var(--muted);margin-top:6px">
+                Day0 ₹300 · Day1/2 ₹800 · Day3 ₹800 or ₹1100 (with Starnite)
+              </div>
+            </div>
+
+            <!-- Fest starnite -->
+            <div id="festStarnite" style="display:none;">
+              <label>Include Starnite (Day 3)</label>
+              <input type="checkbox" id="festStarniteCheckbox">
+            </div>
+
+            <!-- Visitor days -->
+            <div id="visitorDays" style="display:none;">
+              <label>Select Days (Visitor)</label>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <label><input type="checkbox" class="visitor-day" value="day0"> Day 0</label>
+                <label><input type="checkbox" class="visitor-day" value="day1"> Day 1</label>
+                <label><input type="checkbox" class="visitor-day" value="day2"> Day 2</label>
+                <label><input type="checkbox" class="visitor-day" value="day3"> Day 3</label>
+              </div>
+              <div style="font-size:.9rem;color:var(--muted);margin-top:6px">
+                Visitor: Day0 ₹400 · Day1/2 ₹500 · Day3 ₹500 or ₹800 (with Starnite)
+              </div>
+            </div>
+
+            <!-- Day3 starnite option -->
+            <div id="day3StarniteOption" style="display:none;">
+              <label>Include Day 3 Starnite</label>
+              <input type="checkbox" id="day3Starnite">
+            </div>
+          </div>
+
+          <!-- EVENTS container (JS will render event boxes here) -->
+          <div id="eventsContainer" style="margin:8px 0;"></div>
+
+          <!-- PARTICIPANTS (required for all passes) -->
+          <div id="participantsArea" style="margin-top:12px;">
+            <label>Number of Participants</label>
+            <div class="custom-number-box" style="display:flex; align-items:center; gap:10px; margin-top:8px;">
+              <button class="num-btn" id="decPart" type="button">−</button>
+              <input type="number" id="numParticipants" min="1" max="10" value="1">
+              <button class="num-btn" id="incPart" type="button">+</button>
+            </div>
+
+            <!-- participant forms will be injected here by pass.js -->
+            <form id="participantForm" class="participants-form" style="margin-top:12px;"></form>
+          </div>
+
+          <!-- TOTAL & PAY -->
+          <div class="total-section" style="margin-top:14px;">
+            <h3 id="totalAmount">Total: ₹0</h3>
+            <p id="payment-timer" style="display:none;color:var(--primary);font-weight:700;"></p>
+            <button id="payBtn" class="main-btn" style="display:none;margin-top:8px;">Proceed to Pay</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER (keeps same structure as home.html) -->
+  <footer>
+  <div class="footer-container">
+
+    <div class="footer-left">
+      <img src="pravah-logo.png" class="footer-logo">
+      <a href="registrationPravaah.html" class="register-btn">Register Now</a>
+    </div>
+
+    <div class="footer-column">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#">Events Portal</a></li>
+        <li><a href="#">CA Portal</a></li>
+        <li><a href="#">Join the Community</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h3>Explore More</h3>
+      <ul>
+        <li><a href="#">Star Attractions</a></li>
+        <li><a href="#">Hall of Fame</a></li>
+        <li><a href="#">Brochure</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h3>Reach Out to Us</h3>
+      <ul>
+        <li><a href="contact_us.html">Contact Us</a></li>
+      </ul>
+
+      <div class="footer-social-icons">
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer-line"></div>
+
+  <div class="footer-bottom">
+    <p><span>@PRAVAAH'26 IIT BHUBANESWAR</span> | MADE WITH 💜 BY WEB TEAM | All Rights Reserved</p>
+  </div>
+</footer>
+
+
+  <!-- MENU TOGGLE -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const menuToggle = document.getElementById("menuToggle");
+      const menu = document.getElementById("menu");
+      menuToggle?.addEventListener("click", () => menu.classList.toggle("active"));
+      document.querySelectorAll("#menu a").forEach(link =>
+        link.addEventListener("click", () => menu.classList.remove("active"))
+      );
+    });
+  </script>
+
+  <!-- MAIN PASS JS (your pass.js should populate events, participant forms and payment) -->
+  <script type="module" src="pass.js" defer></script>
+</body>
+</html>
+
+
+

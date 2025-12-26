@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRAVAAH — Accommodation</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="accommodation.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Oranienbaum&family=Rajdhani:wght@400;600;700&family=Exo+2:wght@300;400;600&family=Goldman:wght@400;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+  <!-- 🔒 FIREBASE AUTH CHECK + LOGOUT -->
+ 
+
+  <!-- 🔹 NAVBAR -->
+  <!-- 🔹 NAVBAR (MATCHES HOME.HTML) -->
+<nav>
+  <a href="https://www.iitbbs.ac.in/" class="iitbbs-logo" target="_blank">
+    <img src="iitbbs-logo.png">
+  </a>
+
+  <div class="logo" style="font-family:'Goldman'; color:#FFD700;">PRAVAAH</div>
+
+  <div class="menu-toggle" id="menuToggle">
+    <i class="fa-solid fa-bars"></i>
+  </div>
+
+  <ul id="menu" style="font-family:'Rajdhani';">
+    <li><a href="home.html">Home</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="registrationPravaah.html">Register</a></li>
+    <li><a href="accommodation.html" class="active">Accommodation</a></li>
+    <li><a href="photogallery.html">Gallery</a></li>
+    <li><a href="sponsors.html">Sponsors</a></li>
+    <li><a href="contact_us.html">Contact Us</a></li>
+    <li><a href="profile.html">Profile</a></li>
+
+    <li id="dashboardNav" class="hidden">
+      <a href="dashboard.html">Dashboard</a>
+    </li>
+
+    <li class="mobile-only">
+      <a id="logoutMobile">Logout</a>
+    </li>
+  </ul>
+
+  <button class="logout-btn" id="logoutDesktop">Logout</button>
+</nav>
+
+
+  <!-- 🏨 HERO SECTION -->
+  <section class="accommodation-hero">
+    <div class="accommodation-content">
+      <div class="text">
+        <h1>Accommodation</h1>
+        <p>Experience comfort and convenience while you enjoy PRAVAAH!</p>
+        <div class="hero-buttons">
+          <button id="registerBtn">Register Now</button>
+          <button id="myAccBtn">My Accommodation</button>
+        </div>
+      </div>
+      <div class="image">
+        <img src="WhatsApp Image 2025-10-03 at 16.55.21_580c7d29.jpg" alt="Accommodation">
+      </div>
+    </div>
+  </section>
+
+  <!-- 🧾 PRICING & POLICY -->
+  <section class="accommodation-cards">
+    <div class="card">
+      <h2>Pricing</h2>
+      <p><strong>Single Night:</strong><br>Shared Room — ₹500<br>Individual — ₹900</p>
+      <p><strong>1 Day & 2 Nights:</strong><br>Shared Room — ₹900<br>Individual — ₹1500</p>
+      <p><strong>2 Days & 3 Nights:</strong><br>Shared Room — ₹1200<br>Individual — ₹2200</p>
+      <p><strong>3 Days & 4 Nights:</strong><br>Shared Room — ₹2500<br>Individual — ₹3400</p>
+    </div>
+
+    <div class="card">
+      <h2>Mass Registration Discounts</h2>
+      <p>Registrations of 45+ people — <strong>5% discount</strong></p>
+      <p>Registrations of 100+ people — <strong>10% discount</strong></p>
+    </div>
+
+    <div class="card">
+      <h2>Cancellation Policy</h2>
+      <p>70% refund for cancellations made within 5 days after booking.</p>
+      <p>No refunds for cancellations after this date.</p>
+    </div>
+  </section>
+
+  <!-- 📋 GUIDELINES -->
+  <section class="accommodation-guidelines">
+    <h2>Accommodation Guidelines</h2>
+    <div class="rules-container">
+      <div class="rule-card">
+        <i class="fa-solid fa-bed"></i>
+        <h3>Do’s</h3>
+        <ul>
+          <li>Carry your college ID and registration confirmation.</li>
+          <li>Maintain cleanliness in rooms and surroundings.</li>
+          <li>Respect hostel and campus rules.</li>
+          <li>Use facilities responsibly.</li>
+        </ul>
+      </div>
+
+      <div class="rule-card">
+        <i class="fa-solid fa-ban"></i>
+        <h3>Don'ts</h3>
+        <ul>
+          <li>No loud music or parties in hostel premises.</li>
+          <li>No damage to property or furniture.</li>
+          <li>Alcohol or prohibited substances are strictly banned.</li>
+          <li>Visitors are not allowed without prior permission.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⚫ FOOTER -->
+ <!-- ⚫ FOOTER (MATCHES HOME.HTML) -->
+<footer>
+  <div class="footer-container">
+
+    <div class="footer-left">
+      <img src="pravah-logo.png" class="footer-logo">
+      <a href="registrationPravaah.html" class="register-btn">Register Now</a>
+    </div>
+
+    <div class="footer-column">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#">Events Portal</a></li>
+        <li><a href="#">CA Portal</a></li>
+        <li><a href="#">Join the Community</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h3>Explore More</h3>
+      <ul>
+        <li><a href="#">Star Attractions</a></li>
+        <li><a href="#">Hall of Fame</a></li>
+        <li><a href="#">Brochure</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h3>Reach Out to Us</h3>
+      <ul>
+        <li><a href="contact_us.html">Contact Us</a></li>
+      </ul>
+
+      <div class="footer-social-icons">
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-line"></div>
+
+  <div class="footer-bottom">
+    <p>
+      <span>@PRAVAAH'26 IIT BHUBANESWAR</span> |
+      MADE WITH 💜 BY WEB TEAM | All Rights Reserved
+    </p>
+  </div>
+</footer>
+<script type="module" src="accommodation.js"></script>
+
+</body>
+</html>
+
+
+
+
+

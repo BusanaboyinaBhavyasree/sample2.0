@@ -1,0 +1,259 @@
+/* 🏨 PRAVAAH — Accommodation Page Styling
+   Fully aligned with style.css (Fonts, Colors, Glow)
+*/
+
+/* ---------- PAGE BACKGROUND (SAME AS style.css) ---------- */
+body {
+  background: linear-gradient(120deg, #2c1a55, #3e5d75, #022c43, #5b2a86);
+  background-size: 400% 400%;
+  animation: gradientMove 15s ease infinite;
+  color: var(--text);
+  margin: 0;
+  padding-top: 80px;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 🏠 HERO SECTION */
+.accommodation-hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 10%;
+  flex-wrap: wrap;
+  gap: 3rem;
+  text-align: left;
+}
+
+.accommodation-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 3rem;
+}
+
+.accommodation-content h1 {
+  font-size: 3rem;
+  color: var(--primary);
+  text-shadow: 0 0 14px var(--primary);
+}
+
+.accommodation-content p {
+  font-size: 1.1rem;
+  margin: 20px 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ---------- HERO BUTTONS ---------- */
+.hero-buttons {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.hero-buttons button {
+  padding: 12px 30px;
+  border: 2px solid var(--primary);
+  border-radius: 30px;
+  background: transparent;
+  color: var(--primary);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.hero-buttons button:hover {
+  background: var(--primary);
+  color: #001c20;
+  transform: scale(1.08);
+  box-shadow: 0 0 18px var(--primary);
+}
+
+/* ---------- HERO IMAGE ---------- */
+.accommodation-content .image img {
+  width: 420px;
+  border-radius: 20px;
+  box-shadow: 0 0 22px var(--primary);
+}
+
+/* 🧾 ACCOMMODATION CARDS */
+.accommodation-cards {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  flex-wrap: nowrap;
+  gap: 40px;
+  padding: 60px 8%;
+}
+
+.card {
+  flex: 1 1 400px;
+  max-width: 420px;
+  height: 500px;
+  background: var(--surface-darker);
+  border-radius: 20px;
+  border: 1px solid var(--primary);
+  box-shadow: 0 0 20px rgba(36,224,236,0.25);
+  padding: 35px;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  text-align: justify;
+  box-sizing: border-box;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 30px var(--primary);
+}
+
+.card h2 {
+  color: var(--primary);
+  text-align: center;
+  font-size: 1.6rem;
+  margin-bottom: 15px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin: 8px 0;
+}
+
+/* 📋 GUIDELINES SECTION */
+.accommodation-guidelines {
+  text-align: center;
+  padding: 60px 8%;
+}
+
+.accommodation-guidelines h2 {
+  color: var(--primary);
+  font-size: 2rem;
+  text-shadow: 0 0 10px var(--primary);
+  margin-bottom: 40px;
+}
+
+.rules-container {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  flex-wrap: nowrap;
+  gap: 40px;
+  padding: 0 8%;
+}
+
+.rule-card {
+  flex: 1 1 400px;
+  max-width: 420px;
+  height: 500px;
+  background: var(--surface-darker);
+  border: 1px solid var(--primary);
+  border-radius: 20px;
+  padding: 35px;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  text-align: justify;
+  box-sizing: border-box;
+}
+
+.rule-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 30px var(--primary);
+}
+
+.rule-card i {
+  font-size: 2.2rem;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.rule-card h3 {
+  color: var(--primary);
+  font-size: 1.5rem;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.rule-card ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+  color: var(--muted);
+}
+
+.rule-card li {
+  margin-bottom: 10px;
+  line-height: 1.6;
+  font-size: 1.05rem;
+  position: relative;
+  padding-left: 12px;
+}
+
+.rule-card li::before {
+  content: "•";
+  color: var(--primary);
+  position: absolute;
+  left: 0;
+}
+
+/* 🌐 RESPONSIVE DESIGN */
+@media (max-width: 900px) {
+  .accommodation-hero,
+  .accommodation-content {
+    flex-direction: column;
+    text-align: center;
+    padding: 50px 4% 40px;
+  }
+
+  .accommodation-content h1 {
+    font-size: 2.2rem;
+  }
+
+  .accommodation-content p {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .accommodation-content .image img {
+    width: 90%;
+    max-width: 340px;
+    margin-top: 15px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .hero-buttons button {
+    width: 80%;
+    max-width: 260px;
+    font-size: 0.9rem;
+  }
+
+  .accommodation-cards,
+  .rules-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    padding: 30px 5%;
+  }
+
+  .card,
+  .rule-card {
+    width: 95%;
+    max-width: 600px;
+    height: auto;
+    padding: 30px 22px;
+    font-size: 0.95rem;
+  }
+}

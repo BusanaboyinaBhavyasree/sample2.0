@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRAVAAH — Our Team</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<script type="module" src="auth.js"></script>
+
+  <!-- Global + Page CSS -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="contact_us.css" />
+</head>
+
+<body>
+
+<!-- ================= NAVBAR (SAME AS HOME) ================= -->
+<nav>
+  <a href="https://www.iitbbs.ac.in/" target="_blank" class="iitbbs-logo">
+    <img src="iitbbs-logo.png" alt="IIT Bhubaneswar Logo">
+  </a>
+
+  <div class="logo">PRAVAAH</div>
+
+  <div class="menu-toggle" id="menuToggle">
+    <i class="fa-solid fa-bars"></i>
+  </div>
+
+  <ul id="menu">
+    <li><a href="home.html">Home</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="registrationPravaah.html">Register</a></li>
+    <li><a href="accommodation.html">Accommodation</a></li>
+    <li><a href="photogallery.html">Gallery</a></li>
+    <li><a href="sponsors.html">Sponsors</a></li>
+    <li><a href="contact_us.html" class="active">Contact Us</a></li>
+    <li><a href="profile.html">Profile</a></li>
+
+    <!-- Dashboard (shown only for admins) -->
+    <li id="dashboardNav" class="hidden">
+      <a href="dashboard.html">Dashboard</a>
+    </li>
+
+    <li class="mobile-only"><a id="logoutMobile">Logout</a></li>
+  </ul>
+
+  <button id="logoutDesktop" class="logout-btn">Logout</button>
+</nav>
+
+<!-- ================= TEAM SECTION ================= -->
+<section class="team-section">
+  <div class="pg-heading">Our Team</div>
+  <p class="pg-subtext">Meet the people behind our success</p>
+
+  <div class="team-grid">
+
+    <div class="team-card">
+      <img src="https://i.pravatar.cc/150?img=32">
+      <h3>Chairperson</h3>
+      <p>Frontend Developer</p>
+      <p>chairperson@iitbbs.ac.in</p>
+      <div class="card-actions">
+        <a href="mailto:chairperson@iitbbs.ac.in">Email</a>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <img src="https://i.pravatar.cc/150?img=47">
+      <h3>Asha Rao</h3>
+      <p>Co-Chairperson</p>
+      <p>asha.rao@example.com</p>
+      <div class="card-actions">
+        <a href="mailto:asha.rao@example.com">Email</a>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <img src="https://i.pravatar.cc/150?img=59">
+      <h3>Kandula Joji Kumar</h3>
+      <p>Chief Coordinator</p>
+      <p>23cs01029@iitbbs.ac.in</p>
+      <div class="card-actions">
+        <a href="mailto:23cs01029@iitbbs.ac.in">Email</a>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <img src="https://i.pravatar.cc/150?img=12">
+      <h3>Baman Teja</h3>
+      <p>Events Coordinator</p>
+      <p>23ce02004@iitbbs.ac.in</p>
+      <div class="card-actions">
+        <a href="mailto:23ce02004@iitbbs.ac.in">Email</a>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <img src="https://i.pravatar.cc/150?img=39">
+      <h3>Renuka</h3>
+      <p>Events Coordinator</p>
+      <p>23ce01028@iitbbs.ac.in</p>
+      <div class="card-actions">
+        <a href="mailto:23ce01028@iitbbs.ac.in">Email</a>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <img src="https://i.pravatar.cc/150?img=23">
+      <h3>Vasista</h3>
+      <p>Events Coordinator</p>
+      <p>23ce01062@iitbbs.ac.in</p>
+      <div class="card-actions">
+        <a href="mailto:23ce01062@iitbbs.ac.in">Email</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= FOOTER (SAME AS HOME) ================= -->
+<footer>
+  <div class="footer-container">
+
+    <div class="footer-left">
+      <img src="pravah-logo.png" class="footer-logo">
+      <a href="registrationPravaah.html" class="register-btn">Register Now</a>
+    </div>
+
+    <div class="footer-column">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#">Events Portal</a></li>
+        <li><a href="#">CA Portal</a></li>
+        <li><a href="#">Join the Community</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h3>Explore More</h3>
+      <ul>
+        <li><a href="#">Star Attractions</a></li>
+        <li><a href="#">Hall of Fame</a></li>
+        <li><a href="#">Brochure</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h3>Reach Out to Us</h3>
+      <ul>
+        <li><a href="contact_us.html">Contact Us</a></li>
+      </ul>
+
+      <div class="footer-social-icons">
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-line"></div>
+
+  <div class="footer-bottom">
+    <p><span>@PRAVAAH'26 IIT BHUBANESWAR</span> | MADE WITH 💜 BY WEB TEAM</p>
+  </div>
+</footer>
+
+<!-- ================= AUTH + NAVBAR LOGIC ================= -->
+<script type="module">
+  import { auth, initAuth } from "./auth.js";
+  import { signOut } from
+    "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+
+  /* 🔐 AUTH + ROLE CHECK */
+  initAuth({
+    requireAuth: true,
+    redirectTo: "index.html",
+    showDashboard: true   // ✅ dashboard visible for admins
+  });
+
+  /* 🚪 LOGOUT */
+  const logout = async () => {
+    await signOut(auth);
+    window.location.href = "index.html";
+  };
+
+  document.getElementById("logoutDesktop")?.addEventListener("click", logout);
+  document.getElementById("logoutMobile")?.addEventListener("click", logout);
+
+  /* 📱 MOBILE MENU */
+  const menuToggle = document.getElementById("menuToggle");
+  const menu = document.getElementById("menu");
+
+  menuToggle?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    menu.classList.toggle("active"); // ✅ matches CSS
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!menu.contains(e.target) && !menuToggle.contains(e.target)) {
+      menu.classList.remove("active");
+    }
+  });
+</script>
+
+
+</body>
+</html>
+
+

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRAVAAH — Sponsors</title>
+<script type="module" src="auth.js"></script>
+
+  <!-- GLOBAL STYLES (SAME AS HOME) -->
+  <link rel="stylesheet" href="style.css" />
+  <!-- PAGE STYLES -->
+  <link rel="stylesheet" href="sponsors.css" />
+
+  <!-- ICONS -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR (SAME AS HOME) ================= -->
+<nav>
+  <a href="https://www.iitbbs.ac.in/" target="_blank" class="iitbbs-logo">
+    <img src="iitbbs-logo.png" alt="IIT Bhubaneswar Logo">
+  </a>
+
+  <div class="logo">PRAVAAH</div>
+
+  <div class="menu-toggle" id="menuToggle">
+    <i class="fa-solid fa-bars"></i>
+  </div>
+
+  <ul id="menu">
+    <li><a href="home.html">Home</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="registrationPravaah.html">Register</a></li>
+    <li><a href="accommodation.html">Accommodation</a></li>
+    <li><a href="photogallery.html">Gallery</a></li>
+    <li><a href="sponsors.html" class="active">Sponsors</a></li>
+    <li><a href="contact_us.html">Contact Us</a></li>
+    <li><a href="profile.html">Profile</a></li>
+
+    <li id="dashboardNav" class="hidden">
+      <a href="dashboard.html">Dashboard</a>
+    </li>
+
+    <li class="mobile-only"><a id="logoutMobile">Logout</a></li>
+  </ul>
+
+  <button class="logout-btn" id="logoutDesktop">Logout</button>
+</nav>
+
+<!-- ================= PAGE HEADER ================= -->
+<section class="sponsors-hero">
+  <h1 class="page-title">Our Sponsors</h1>
+  <p class="page-subtitle">
+    We are proud to be supported by our incredible partners.
+  </p>
+</section>
+
+<!-- ================= CURRENT SPONSORS ================= -->
+<section class="sponsor-section">
+  <h2 class="section-title">Current Sponsors</h2>
+
+  <div class="sponsor-grid">
+
+    <div class="sponsor-card">
+      <img src="Duramix.png" alt="Duramix">
+      <div class="sponsor-overlay">
+        <span class="sponsor-tier">Sponsor</span>
+        <h3>Duramix</h3>
+        <a href="https://example.com" target="_blank" class="visit-btn">Visit Website</a>
+      </div>
+    </div>
+
+    <div class="sponsor-card">
+      <img src="Duramix.png" alt="Acrerise">
+      <div class="sponsor-overlay">
+        <span class="sponsor-tier">Sponsor</span>
+        <h3>Acrerise</h3>
+        <a href="https://example.com" target="_blank" class="visit-btn">Visit Website</a>
+      </div>
+    </div>
+
+    <div class="sponsor-card">
+      <img src="Duramix.png" alt="Jindal Steel">
+      <div class="sponsor-overlay">
+        <span class="sponsor-tier">Sponsor</span>
+        <h3>Jindal Steel</h3>
+        <a href="https://example.com" target="_blank" class="visit-btn">Visit Website</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- PDF -->
+  <div class="pdf-box" onclick="window.open('sponsorship-brochure.pdf','_blank')">
+    <i class="fa-solid fa-file-pdf"></i>
+    <span>Sponsorship Brochure (PDF)</span>
+  </div>
+
+  <div class="become-sponsor">
+  <button class="become-sponsor-btn" id="becomeSponsorBtn">
+    <i class="fa-solid fa-handshake"></i> Become a Sponsor
+  </button>
+</div>
+
+<script>
+  document.getElementById("becomeSponsorBtn")
+    .addEventListener("click", () => {
+      window.location.href = "become-sponsor.html";
+    });
+</script>
+
+</section>
+
+<!-- ================= PAST SPONSORS ================= -->
+<section class="sponsor-section">
+  <h2 class="section-title">Past Sponsors</h2>
+
+  <div class="sponsor-grid">
+
+    <div class="sponsor-card">
+      <img src="Duramix.png" alt="Indian Oil">
+      <div class="sponsor-overlay">
+        <span class="sponsor-tier">Sponsor</span>
+        <h3>Indian Oil</h3>
+        <a href="https://iocl.com" target="_blank" class="visit-btn">Visit Website</a>
+      </div>
+    </div>
+
+    <div class="sponsor-card">
+      <img src="Duramix.png" alt="SBI">
+      <div class="sponsor-overlay">
+        <span class="sponsor-tier">Sponsor</span>
+        <h3>State Bank of India</h3>
+        <a href="https://sbi.co.in" target="_blank" class="visit-btn">Visit Website</a>
+      </div>
+    </div>
+
+    <div class="sponsor-card">
+      <img src="Duramix.png" alt="Vedanta">
+      <div class="sponsor-overlay">
+        <span class="sponsor-tier">Sponsor</span>
+        <h3>Vedanta</h3>
+        <a href="https://vedantalimited.com" target="_blank" class="visit-btn">Visit Website</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= FOOTER (SAME AS HOME) ================= -->
+<footer>
+  <div class="footer-container">
+
+    <div class="footer-left">
+      <img src="pravah-logo.png" class="footer-logo">
+      <a href="registrationPravaah.html" class="register-btn">Register Now</a>
+    </div>
+
+    <div class="footer-column">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#">Events Portal</a></li>
+        <li><a href="#">CA Portal</a></li>
+        <li><a href="#">Join the Community</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h3>Explore More</h3>
+      <ul>
+        <li><a href="#">Star Attractions</a></li>
+        <li><a href="#">Hall of Fame</a></li>
+        <li><a href="#">Brochure</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h3>Reach Out to Us</h3>
+      <ul>
+        <li><a href="contact_us.html">Contact Us</a></li>
+      </ul>
+
+      <div class="footer-social-icons">
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-line"></div>
+
+  <div class="footer-bottom">
+    <p><span>@PRAVAAH'26 IIT BHUBANESWAR</span> | MADE WITH 💜 BY WEB TEAM</p>
+  </div>
+</footer>
+
+<!-- ================= AUTH + LOGOUT ================= -->
+
+<!-- ================= MOBILE MENU ================= -->
+<script>
+  const toggle = document.getElementById("menuToggle");
+  const menu = document.getElementById("menu");
+
+  toggle.addEventListener("click", () => {
+    menu.classList.toggle("active");
+  });
+</script>
+<script type="module">
+  import { auth, initAuth } from "./auth.js";
+  import { signOut } from
+    "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+
+  /* 🔐 AUTH + ROLE CHECK */
+  initAuth({
+    requireAuth: true,
+    redirectTo: "index.html",
+    showDashboard: true
+  });
+
+  /* 🚪 LOGOUT */
+  document.addEventListener("DOMContentLoaded", () => {
+    const logoutDesktop = document.getElementById("logoutDesktop");
+    const logoutMobile  = document.querySelector(".mobile-only a");
+
+    const logout = async () => {
+      await signOut(auth);
+      window.location.href = "index.html";
+    };
+
+    logoutDesktop?.addEventListener("click", logout);
+    logoutMobile?.addEventListener("click", logout);
+  });
+</script>
+
+</body>
+</html>
+
+
+
+
